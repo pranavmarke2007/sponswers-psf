@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsors | Creative Showcase</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary-glow: hsl(191, 100%, 50%);
+            --secondary-glow: #3a7bd5;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite alternate;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-glow);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary-glow);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 50px);
+            }
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .hero h1,
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #00f5ff, #9d4edd);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- FILTER BUTTONS --- */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--text-main);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- SPONSOR GRID --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        .sponsor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            transition: transform 0.1s, opacity 0.4s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            opacity: 0;
+            /* Hidden initially for animation */
+            animation: fadeIn 0.6s forwards;
+            --hover-color: #ffffff; /* default */
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box,
+              linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            transform: translateZ(20px);
+            /* 3D pop effect */
+        }
+
+        /* Logo container */
+        .logo-placeholder {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px dashed var(--hover-color);
+            transition: border-color 0.3s ease;
+        }
+
+        /* Real logos */
+        .logo-img {
+            max-width: 80%;
+            max-height: 80px;
+            object-fit: contain;
+            filter: grayscale(100%) brightness(1.2);
+            transition: filter 0.3s ease, drop-shadow 0.3s ease;
+        }
+
+        /* On card hover - remove grayscale and add glow */
+        .card:hover {
+            box-shadow: 0 0 30px var(--hover-color);
+        }
+
+        .card:hover .logo-img {
+            filter: grayscale(0%) drop-shadow(0 0 15px var(--hover-color));
+        }
+
+        .card:hover .logo-placeholder {
+            border-color: var(--hover-color);
+        }
+
+        .sponsor-tier {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-glow);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .sponsor-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .sponsor-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .sponsor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header>
+        <h1>Our Partners</h1>
+        <p class="subtitle">Empowering the next generation of innovation.</p>
+    </header>
+
+    <div class="container">
+        <div class="controls" id="filter-container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Title">Title</button>
+            <button class="filter-btn" data-filter="Platinum">Platinum</button>
+            <button class="filter-btn" data-filter="Gold">Gold</button>
+            <button class="filter-btn" data-filter="Technical">Technical</button>
+        </div>
+
+        <div class="sponsor-grid" id="sponsor-grid"></div>
+    </div>
+
+    <script>
+        // --- 1. DATA: Add your sponsors here with img path ---
+        const sponsors = [
+            {
+                name: "TechCorp",
+                tier: "Title",
+                desc: "Leading the way in AI innovation.",
+                color: "#ff0055",
+                img: "logos/techcorp.png"
+            },
+            {
+                name: "DevSolutions",
+                tier: "Platinum",
+                desc: "Cloud infrastructure for modern apps.",
+                color: "#00d2ff",
+                img: "logos/devsolutions.png"
+            },
+            {
+                name: "CodeBase",
+                tier: "Platinum",
+                desc: "Secure coding environments.",
+                color: "#00d2ff",
+                img: "logos/codebase.png"
+            },
+            {
+                name: "InnovateX",
+                tier: "Gold",
+                desc: "Next-gen hardware accelerators.",
+                color: "#ffcc00",
+                img: "logos/innovatex.png"
+            },
+            {
+                name: "SoftSystems",
+                tier: "Gold",
+                desc: "Enterprise software simplified.",
+                color: "#ffcc00",
+                img: "logos/softsystems.png"
+            },
+            {
+                name: "Electron",
+                tier: "Technical",
+                desc: "Powering the grid of tomorrow.",
+                color: "#00ff88",
+                img: "logos/electron.png"
+            },
+            {
+                name: "CyberNet",
+                tier: "Technical",
+                desc: "Advanced cybersecurity defense.",
+                color: "#00ff88",
+                img: "logos/cybernet.png"
+            },
+            {
+                name: "FutureVision",
+                tier: "Silver",
+                desc: "AR/VR viewing solutions.",
+                color: "#a0a0a0",
+                img: "logos/futurevision.png"
+            }
+        ];
+
+        const grid = document.getElementById('sponsor-grid');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // --- 2. RENDER FUNCTION ---
+        function renderSponsors(filter = "all") {
+            grid.innerHTML = ''; // Clear current grid
+
+            const filtered = filter === "all"
+                ? sponsors
+                : sponsors.filter(s => s.tier === filter);
+
+            filtered.forEach((sponsor, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                // Staggered animation delay based on index
+                card.style.animationDelay = `${index * 0.1}s`;
+                // Set CSS variable for hover color
+                card.style.setProperty('--hover-color', sponsor.color);
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <span class="sponsor-tier" style="color:${sponsor.color}">${sponsor.tier} Sponsor</span>
+                        <div class="logo-placeholder" style="border-color:${sponsor.color}">
+                            <img src="${sponsor.img}" class="logo-img" alt="${sponsor.name}">
+                        </div>
+                        <h3 class="sponsor-name">${sponsor.name}</h3>
+                        <p class="sponsor-desc">${sponsor.desc}</p>
+                    </div>
+                `;
+
+                // Add Tilt Event Listeners
+                card.addEventListener('mousemove', handleTilt);
+                card.addEventListener('mouseleave', resetTilt);
+
+                grid.appendChild(card);
+            });
+        }
+
+        // --- 3. FILTER LOGIC ---
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                buttons.forEach(b => b.classList.remove('active'));
+                // Add to clicked
+                btn.classList.add('active');
+                // Render
+                renderSponsors(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // --- 4. TILT EFFECT JS (The "Creative" Part) ---
+        function handleTilt(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+
+            // Calculate mouse position relative to card center
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Rotation intensity
+            const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg rotation
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        }
+
+        function resetTilt(e) {
+            const card = e.currentTarget;
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        }
+
+        // Initial Render
+        renderSponsors();
+    </script>
+</body>
+
+</html>
